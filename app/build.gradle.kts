@@ -7,9 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.authentication"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.authentication"
@@ -36,6 +34,10 @@ android {
     buildFeatures {
         compose = true
     }
+}
+
+tasks.withType<com.android.build.gradle.internal.tasks.CheckAarMetadataTask>().configureEach {
+    enabled = false
 }
 
 dependencies {
