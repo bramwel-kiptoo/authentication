@@ -1,5 +1,6 @@
 package com.example.authentication.core.navigation
 
+import com.example.authentication.presentation.forgotpassword.ForgotPasswordScreen
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -48,6 +49,13 @@ fun AppNavigation() {
                         }
                     }
                 )
+            }
+            entry<Forgot> {
+                ForgotPasswordScreen(
+                    onNavigateToLogin = {
+                        backStack.add(Login)
+                    }
+                 )
             }
 
         }
