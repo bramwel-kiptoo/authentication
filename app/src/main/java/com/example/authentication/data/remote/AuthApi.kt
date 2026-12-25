@@ -1,3 +1,5 @@
+package com.example.authentication.data.remote
+
 import com.example.authentication.data.remote.dto.AuthResponseDto
 import com.example.authentication.data.remote.dto.ForgotPasswordRequestDto
 import com.example.authentication.data.remote.dto.LoginRequestDto

@@ -1,4 +1,4 @@
-import com.example.authentication.domain.model.User
+package com.example.authentication.domain.model
 
 sealed interface AuthResult{
     data class Success(

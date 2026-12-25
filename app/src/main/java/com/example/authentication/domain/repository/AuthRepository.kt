@@ -1,6 +1,6 @@
 package com.example.authentication.domain.repository
 
-import AuthResult
+import com.example.authentication.domain.model.AuthResult
 
 interface AuthRepository{
     suspend fun login(
