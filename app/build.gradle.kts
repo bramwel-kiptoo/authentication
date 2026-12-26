@@ -77,4 +77,21 @@ dependencies {
     // Hilt Testing
     testImplementation(libs.hilt.android.testing)
     androidTestImplementation(libs.hilt.android.testing)
+
+
+
+
+    // Core Retrofit (OkHttp is included transitively)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0") //
+
+    // JSON converter (pick one based on your parser)
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0") //
+    // implementation("com.squareup.retrofit2:converter-moshi:2.9.0") //
+    // implementation("com.squareup.retrofit2:converter-scalars:2.9.0") //
+
+    // Optional: Gson library if referencing Gson types directly
+    implementation("com.google.code.gson:gson:2.9.1") //
+
+    // Optional: OkHttp logging interceptor for debugging requests/responses
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }

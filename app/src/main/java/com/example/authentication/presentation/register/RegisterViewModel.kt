@@ -1,15 +1,21 @@
 package com.example.authentication.presentation.register
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.authentication.domain.model.AuthResult
+import com.example.authentication.domain.usecase.RegisterUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class RegisterViewModel @Inject constructor(): ViewModel(){
+class RegisterViewModel @Inject constructor(
+    private val registerUseCase: RegisterUseCase
+): ViewModel(){
 
     private val _uiState = MutableStateFlow(RegisterUiState())
     val uiState: StateFlow<RegisterUiState> = _uiState.asStateFlow()
@@ -116,6 +122,29 @@ class RegisterViewModel @Inject constructor(): ViewModel(){
                     null
                 }
             )
+        }
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    message = null
+                )
+            }
+            val result = registerUseCase(
+                fullName = state.fullName.trim(),
+                email = state.email.trim(),
+                password = state.password
+            )
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    message = when(result){
+                        is AuthResult.Success -> result.message
+                        is AuthResult.Failure -> result.message
+                    }
+                )
+            }
         }
     }
 }
