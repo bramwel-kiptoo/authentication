@@ -1,5 +1,6 @@
 package com.example.authentication.core.navigation
 
+import HomeScreen
 import com.example.authentication.presentation.forgotpassword.ForgotPasswordScreen
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
@@ -18,6 +19,9 @@ data object Register : NavKey
 
 @Serializable
 data object Forgot : NavKey
+
+@Serializable
+data object Home: NavKey
 
 @Composable
 fun AppNavigation() {
@@ -57,7 +61,9 @@ fun AppNavigation() {
                     }
                  )
             }
-
+            entry<Home>{
+//                HomeScreen()
+            }
         }
     )
 }

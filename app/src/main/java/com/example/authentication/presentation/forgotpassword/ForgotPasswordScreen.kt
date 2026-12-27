@@ -62,7 +62,12 @@ fun ForgotPasswordScreen(
             isError = uiState.emailError != null,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
-            )
+            ),
+            supportingText = {
+                uiState.emailError?.let {
+                    Text(it)
+                }
+            }
         )
         uiState.emailError?.let { error ->
             Text(
@@ -74,7 +79,7 @@ fun ForgotPasswordScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = viewModel::sendRestLink,
+            onClick = viewModel::sendResetLink,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp),
@@ -87,7 +92,7 @@ fun ForgotPasswordScreen(
                     strokeWidth = 2.dp
                 )
             } else {
-                Text("Request Password Reset")
+                Text("Send Reset Link")
             }
         }
         uiState.successMessage?.let { message ->
@@ -103,7 +108,7 @@ fun ForgotPasswordScreen(
 
             Text(
                 text = message,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.error
             )
         }
             Spacer(modifier = Modifier.height(24.dp))

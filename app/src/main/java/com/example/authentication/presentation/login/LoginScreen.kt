@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -153,6 +154,9 @@ fun LoginScreen(
             enabled = !uiState.isLoading
         ) {
             Text("Login")
+        }
+        if (uiState.isLoading){
+            CircularProgressIndicator()
         }
         uiState.message?.let { message ->
             Spacer(modifier = Modifier.height(12.dp))

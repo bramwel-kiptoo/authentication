@@ -27,7 +27,7 @@ object NetworkModule{
         client: OkHttpClient
     ): Retrofit{
         return Retrofit.Builder()
-            .baseUrl("https://")
+            .baseUrl("https://example.com/")
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
